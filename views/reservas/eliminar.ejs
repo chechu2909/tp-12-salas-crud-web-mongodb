@@ -1,0 +1,55 @@
+
+<section class="card">
+  <h2>Confirmar eliminación de reserva</h2>
+
+  <% if (typeof error !== "undefined" && error) { %>
+  <div class="alert-error">
+    <%= error %>
+  </div>
+<% } %>
+
+  <div class="alert-error">
+    <strong>¡Atención!</strong>
+    Esta acción eliminará permanentemente la reserva.
+    No se podrá recuperar después.
+  </div>
+
+  <h3>Datos de la reserva</h3>
+
+  <p>
+    <strong>Estudiante:</strong>
+    <%= reserva.estudiante %>
+  </p>
+
+  <p>
+    <strong>Sala:</strong>
+    <%= reserva.sala %>
+  </p>
+
+  <p>
+    <strong>Fecha:</strong>
+    <%= reserva.fecha %>
+  </p>
+
+  <p>
+    <strong>Turno:</strong>
+    <%= reserva.turno %>
+  </p>
+
+  <p>
+    <strong>ID:</strong>
+    <%= reserva._id %>
+  </p>
+
+  <form action="/reservas/<%= reserva._id %>/eliminar" method="POST">
+    <input type="hidden" name="confirmar" value="si">
+
+    <button type="submit">
+      Sí, eliminar reserva
+    </button>
+
+    <a href="/reservas/<%= reserva._id %>">
+      Cancelar
+    </a>
+  </form>
+</section>

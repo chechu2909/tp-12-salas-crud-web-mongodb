@@ -1,0 +1,42 @@
+
+<section class="card">
+  <h2>Modificar estado de la reserva</h2>
+
+  <p>
+    <strong>Estudiante:</strong>
+    <%= reserva.estudiante %>
+  </p>
+
+  <p>
+    <strong>ID de reserva:</strong>
+    <%= reserva._id %>
+  </p>
+
+  <% if (error) { %>
+    <div class="alert-error">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <form action="/reservas/<%= reserva._id %>/estado" method="POST">
+    <div class="form-group">
+      <label for="estado">Estado de la reserva:</label>
+
+      <select id="estado" name="estado" required>
+        <option value="pendiente"
+          <%= valores.estado === "pendiente" ? "selected" : "" %>>
+          Pendiente
+        </option>
+
+        <option value="confirmada"
+          <%= valores.estado === "confirmada" ? "selected" : "" %>>
+          Confirmada
+        </option>
+      </select>
+    </div>
+
+    <button type="submit">Guardar estado</button>
+
+    <a href="/reservas/<%= reserva._id %>">Cancelar</a>
+  </form>
+</section>

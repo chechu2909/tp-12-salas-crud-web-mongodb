@@ -1,0 +1,29 @@
+{
+  "name": "tp-12-salas-crud-web-mongodb",
+  "version": "1.0.0",
+  "description": "Trabajo práctico 12 - Cambio parcial y eliminación de reservas",
+  "main": "src/index.js",
+  
+    "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "dev": "node --env-file=.env src/index.js",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "lint": "eslint src",
+    "check": "npm run format:check && npm run lint"
+  
+  },
+  "dependencies": {
+    "dotenv": "^18.0.9",
+    "ejs": "^3.1.9",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "mongoose": "^9.11.4",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.13.0",
+    "prettier": "^3.9.10"
+  }
+}
